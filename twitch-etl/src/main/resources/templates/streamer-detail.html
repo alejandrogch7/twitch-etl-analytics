@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${streamer.displayName} + ' - Detalles del Canal'">Detalles del Canal - Twitch Analytics</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>ℹ️ Detalles del Canal</h1>
+
+    <div class="nav">
+        <a href="/">Inicio</a>
+        <a href="/ranking/followers">Top por Seguidores</a>
+        <a href="/ranking/viewers">Top por Viewers</a>
+        <a href="/search">Buscar Streamers</a>
+    </div>
+
+    <div th:if="${streamer != null}" class="streamer-detail">
+        <div style="display: flex; align-items: flex-start; margin-bottom: 30px; flex-wrap: wrap;">
+            <!-- Imagen de perfil del streamer -->
+            <img th:if="${streamer.profileImageUrl}"
+                 th:src="${streamer.profileImageUrl}"
+                 alt="Profile"
+                 style="width: 150px; height: 150px; border-radius: 50%; margin-right: 30px; border: 3px solid #9146ff; object-fit: cover;"
+                 onerror="this.style.display='none'">
+
+            <div style="flex: 1; min-width: 250px;">
+                <h2 th:text="${streamer.displayName}" style="margin-top: 0;"></h2>
+                <p style="color: #666; font-size: 18px; margin: 5px 0;" th:text="'@' + ${streamer.login}"></p>
+
+                <div style="margin: 15px 0; display: flex; flex-wrap: wrap; gap: 15px;">
+                        <span style="background-color: #f0f0f0; padding: 8px 12px; border-radius: 20px;">
+                            👥 <strong th:text="${#numbers.formatInteger(streamer.followerCount, 0, 'COMMA')}"></strong> seguidores
+                        </span>
+                    <span style="background-color: #f0f0f0; padding: 8px 12px; border-radius: 20px;">
+                            🌐 <strong th:text="${streamer.language}"></strong>
+                        </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="streamer-card">
+            <h3>📝 Descripción del Canal</h3>
+            <p th:text="${streamer.description}"
+               style="white-space: pre-wrap; line-height: 1.6;"></p>
+        </div>
+
+        <div th:if="${streamer.createdAt}" class="streamer-card">
+            <h3>📅 Información Adicional</h3>
+            <p><strong>Creado el:</strong> <span th:text="${#temporals.format(streamer.createdAt, 'dd/MM/yyyy HH:mm')}"></span></p>
+            <p><strong>Última actualización:</strong> <span th:text="${#temporals.format(streamer.lastUpdated, 'dd/MM/yyyy HH:mm')}"></span></p>
+        </div>
+    </div>
+
+    <div th:if="${streamer == null}" class="error">
+        <h2>❌ Canal no encontrado</h2>
+        <p>No se pudo encontrar la información del canal solicitado.</p>
+        <a href="/search" class="btn">Buscar otro streamer</a>
+    </div>
+</div>
+</body>
+</html>

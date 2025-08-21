@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Streamers - Twitch Analytics</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>🔍 Buscar Streamers</h1>
+
+    <div class="nav">
+        <a href="/">Inicio</a>
+        <a href="/ranking/followers">Top por Seguidores</a>
+        <a href="/ranking/viewers">Top por Viewers</a>
+        <a href="/search">Buscar Streamers</a>
+    </div>
+
+    <!-- Formulario de búsqueda -->
+    <form th:action="@{/search}" method="get">
+        <div class="form-group">
+            <label for="query">Nombre del Streamer:</label>
+            <input type="text" id="query" name="query" required placeholder="Ej: ibai, ninja, xqc">
+        </div>
+        <div class="form-group">
+            <label for="limit">Número de resultados:</label>
+            <input type="number" id="limit" name="limit" value="20" min="1" max="100">
+        </div>
+        <button type="submit" class="btn">Buscar</button>
+    </form>
+
+    <!-- Resultados de búsqueda -->
+    <div th:if="${streamers != null}" class="results">
+        <h2 th:text="${streamers.size() > 0 ? 'Resultados encontrados: ' + streamers.size() : 'No se encontraron resultados'}"></h2>
+
+        <div th:if="${streamers.size() > 0}">
+            <div th:each="streamer : ${streamers}" class="streamer-card">
+                <div style="display: flex; align-items: center;">
+                    <img th:if="${streamer.profileImageUrl}" th:src="${streamer.profileImageUrl}"
+                         class="profile-img" alt="Profile" style="margin-right: 15px;">
+                    <div>
+                        <h3>
+                            <a th:href="@{/streamer/{id}(id=${streamer.id})}"
+                               th:text="${streamer.displayName}" style="color: #9146ff; text-decoration: none;"></a>
+                        </h3>
+                        <p th:text="${streamer.description}" style="margin: 5px 0;"></p>
+                        <div>
+                                <span style="margin-right: 15px;">
+                                    👥 <strong th:text="${#numbers.formatInteger(streamer.followerCount, 0, 'COMMA')}"></strong> seguidores
+                                </span>
+                            <span style="margin-right: 15px;">
+                                    👁️ <strong th:text="${#numbers.formatInteger(streamer.viewCount, 0, 'COMMA')}"></strong> views
+                                </span>
+                            <span>
+                                    🌐 <strong th:text="${streamer.language}"></strong>
+                                </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

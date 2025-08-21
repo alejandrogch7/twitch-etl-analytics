@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitch Analytics Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>📺 Twitch Analytics Dashboard</h1>
+
+    <div class="nav">
+        <a href="/">Inicio</a>
+        <a href="/ranking/followers">Top por Seguidores</a>
+        <a href="/ranking/viewers">Top por Viewers</a>
+        <a href="/search">Buscar Streamers</a>
+    </div>
+
+    <div>
+        <h2>Bienvenido al Dashboard de Twitch Analytics</h2>
+        <p>Esta aplicación te permite:</p>
+        <ul>
+            <li>Ver ranking de streamers por número de seguidores (LIVE)</li>
+            <li>Ver ranking de streamers por viewers actuales (LIVE)</li>
+            <li>Buscar streamers por nombre</li>
+            <li>Ver detalles de canales específicos</li>
+        </ul>
+
+        <h3>Funcionalidades disponibles:</h3>
+        <div>
+            <h4>📊 Rankings</h4>
+            <p>Consulta los streamers más populares de Twitch en tiempo real.</p>
+
+            <h4>🔍 Búsqueda</h4>
+            <p>Busca cualquier streamer por su nombre de usuario.</p>
+
+            <h4>ℹ️ Detalles</h4>
+            <p>Obtén información detallada de cualquier canal.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

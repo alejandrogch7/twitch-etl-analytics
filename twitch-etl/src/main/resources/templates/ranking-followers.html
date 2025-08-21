@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Streamers por Seguidores - Twitch Analytics</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>🏆 Top Streamers por Seguidores en Vivo</h1>
+
+    <div class="nav">
+        <a href="/">Inicio</a>
+        <a href="/ranking/followers">Top por Seguidores</a>
+        <a href="/ranking/viewers">Top por Viewers</a>
+        <a href="/search">Buscar Streamers</a>
+    </div>
+
+    <div th:if="${streamers != null}">
+        <h2>Top <span th:text="${streamers.size()}"></span> Streamers en Vivo</h2>
+
+        <div style="overflow-x: auto;">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Streamer</th>
+                    <th>Nombre</th>
+                    <th>Seguidores</th>
+                    <th>Idioma</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="streamer, iterStat : ${streamers}">
+                    <td th:text="${iterStat.index + 1}"></td>
+                    <td>
+                        <span th:text="${streamer.login}"></span>
+                    </td>
+                    <td th:text="${streamer.displayName}"></td>
+                    <td th:text="${#numbers.formatInteger(streamer.followerCount, 0, 'COMMA')}"></td>
+                    <td th:text="${streamer.language}"></td>
+                    <td style="text-align: center;">
+                        <a th:href="@{/streamer/{id}(id=${streamer.id})}" class="btn">Ver Detalles</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:if="${streamers == null}" class="error">
+        <p>No se pudieron cargar los datos del ranking.</p>
+    </div>
+</div>
+</body>
+</html>

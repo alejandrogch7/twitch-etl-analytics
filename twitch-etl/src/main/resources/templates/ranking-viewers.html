@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Streamers por Viewers - Twitch Analytics</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>🔥 Top Streamers por Viewers en Vivo</h1>
+
+    <div class="nav">
+        <a href="/">Inicio</a>
+        <a href="/ranking/followers">Top por Seguidores</a>
+        <a href="/ranking/viewers">Top por Viewers</a>
+        <a href="/search">Buscar Streamers</a>
+    </div>
+
+    <div th:if="${streamers != null}">
+        <h2>Top <span th:text="${streamers.size()}"></span> Streamers en Vivo</h2>
+
+        <div style="overflow-x: auto;">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Streamer</th>
+                    <th>Título</th>
+                    <th>Juego</th>
+                    <th>Viewers</th>
+                    <th>Idioma</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="stream, iterStat : ${streamers}">
+                    <td th:text="${iterStat.index + 1}"></td>
+                    <td>
+                        <div class="streamer-info">
+                            <span th:text="${stream.userName}"></span>
+                        </div>
+                    </td>
+                    <td th:text="${stream.title}" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></td>
+                    <td th:text="${stream.gameName}"></td>
+                    <td th:text="${#numbers.formatInteger(stream.viewerCount, 0, 'COMMA')}"></td>
+                    <td th:text="${stream.language}"></td>
+                    <td style="text-align: center;">
+                        <a th:href="@{/streamer/{id}(id=${stream.streamerId})}" class="btn">Ver Canal</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:if="${streamers == null}" class="error">
+        <p>No se pudieron cargar los datos del ranking.</p>
+    </div>
+</div>
+</body>
+</html>
