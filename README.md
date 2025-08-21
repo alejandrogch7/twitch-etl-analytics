@@ -1,98 +1,202 @@
-# Twitch ETL Analytics
+# 🎮 Twitch ETL Analytics
 
-Proyecto de ETL (Extract, Transform, Load) que consume la API de Twitch y carga los datos relevantes en una base de datos PostgreSQL. Desarrollado con Spring Boot para alimentar una aplicación que muestra información a usuarios que quieren empezar un canal de Twitch y ser streamers.
+ETL (Extract, Transform, Load) project that consumes the Twitch API and loads relevant data into a PostgreSQL database. Built with Spring Boot to feed an application that displays information for users wanting to start a Twitch channel and become streamers.
 
-## 🚀 Características
+## 🚀 Features
 
-- Extracción de datos en tiempo real de la API de Twitch
-- Almacenamiento en base de datos PostgreSQL
-- Rankings de streamers por seguidores y viewers
-- Búsqueda de streamers y juegos
-- Interfaz web para visualización de datos
+- **Real-time Data Extraction**: Pull data from Twitch API in real-time
+- **Database Storage**: Store collected data in PostgreSQL
+- **Streamer Rankings**: Rank streamers by followers and viewers
+- **Search Functionality**: Search for streamers and games
+- **Web Interface**: Visualize data through a web dashboard
+- **Scheduled Updates**: Automatic ETL jobs for fresh data
 
-## 🛠️ Tecnologías
+## 🛠️ Technologies
 
-- **Spring Boot** (Web, JPA, PostgreSQL)
-- **PostgreSQL** - Base de datos
-- **Twitch API v5 / Helix**
-- **Maven** - Gestión de dependencias
-- **Thymeleaf** - Motor de plantillas para la interfaz web
+- **Spring Boot** (Web, JPA, PostgreSQL, WebFlux)
+- **PostgreSQL** - Relational database
+- **Twitch API Helix** - Official Twitch API
+- **Maven** - Dependency management
+- **Thymeleaf** - Server-side templating engine
+- **HTML/CSS** - Frontend interface
+- **Lombok** - Reduce boilerplate code
 
-## ⚙️ Configuración
+## ⚙️ Architecture
 
-### Variables de Entorno
+```
+src/main/java/com/twitchproject/twitch_etl/
+├── controller/          # REST Controllers & View Controllers
+├── service/             # Business logic & API services
+├── repository/          # Data access objects
+├── model/              # JPA Entities
+├── dto/                # Data Transfer Objects
+└── TwitchEtlApplication.java # Main application class
+```
 
-Crea un archivo `.env` con las siguientes variables:
+## 📦 Data Model
 
+### Main Entities:
+- **Streamer**: Twitch channel information (broadcaster details)
+- **Stream**: Live stream information (current broadcasts)
+- **Game**: Game/category information from Twitch
+
+## 🎯 Key Endpoints
+
+### API Endpoints
+```
+GET  /api/streams/live                          # Get live streams
+GET  /api/streams/top                            # Get top streams
+GET  /api/streamers/search?query={name}          # Search streamers
+GET  /api/streamers/ranking/viewers              # Streamer ranking by viewers
+GET  /api/streamers/ranking/followers            # Streamer ranking by followers
+GET  /api/streamers/ranking/followers-global    # Global follower ranking
+GET  /api/games/search?query={game}              # Search games
+GET  /api/channels/{broadcaster_id}              # Channel details
+```
+
+### Web Interface
+```
+GET  /                                      # Homepage
+GET  /ranking/followers                     # Followers ranking page
+GET  /ranking/viewers                       # Viewers ranking page
+GET  /search                                # Streamer search page
+GET  /streamer/{id}                         # Streamer detail page
+```
+
+## 🚀 Installation
+
+### Prerequisites
+- Java 17+
+- Maven 3.8+
+- PostgreSQL 12+
+- Twitch Developer Account
+
+### Environment Variables
+Create a `.env` file with your credentials:
 ```env
 # Twitch API Credentials
-TWITCH_CLIENT_ID=tu_client_id
-TWITCH_CLIENT_SECRET=tu_client_secret
+TWITCH_CLIENT_ID=your_twitch_client_id
+TWITCH_CLIENT_SECRET=your_twitch_client_secret
 TWITCH_REDIRECT_URI=http://localhost/callback
 
 # Database Configuration
 DB_URL=jdbc:postgresql://localhost:5432/twitchdb
-DB_USERNAME=tu_usuario
-DB_PASSWORD=tu_contraseña
+DB_USERNAME=your_db_username
+DB_PASSWORD=your_db_password
 ```
 
-### Base de Datos
-
-1. Instalar PostgreSQL
-2. Crear base de datos: `twitchdb`
-3. Crear usuario con permisos
-
-## 🏃‍♂️ Ejecución
-
+### Setup Steps
 ```bash
-# Compilar el proyecto
+# Clone the repository
+git clone https://github.com/yourusername/twitch-etl-analytics.git
+cd twitch-etl-analytics
+
+# Configure environment variables
+# Create .env file with your credentials
+
+# Start PostgreSQL database
+# Create database: twitchdb
+
+# Build the project
 ./mvnw clean package
 
-# Ejecutar la aplicación
+# Run the application
 ./mvnw spring-boot:run
 ```
 
-## 🌐 Endpoints Disponibles
+## 🗃️ Database Setup
 
-### Web Interface
-- `/` - Página principal
-- `/ranking/followers` - Ranking por seguidores
-- `/ranking/viewers` - Ranking por viewers
-- `/search` - Búsqueda de streamers
-- `/streamer/{id}` - Detalles de un streamer
+1. Install PostgreSQL
+2. Create database:
+```sql
+CREATE DATABASE twitchdb;
+CREATE USER twitchuser WITH PASSWORD 'twitchpass';
+GRANT ALL PRIVILEGES ON DATABASE twitchdb TO twitchuser;
+```
 
-### API REST
+3. Tables are automatically created by Hibernate on first run
 
-- `GET /api/streamers/search?query={nombre}&limit={n}` - Buscar streamers
-- `GET /api/streams/live?limit={n}` - Streams en vivo
-- `GET /api/games/search?query={juego}&limit={n}` - Buscar juegos
-- `GET /api/streamers/ranking/viewers?limit={n}` - Ranking por viewers
-- `GET /api/channels/{broadcaster_id}` - Detalles de canal
+## 🧪 Usage
 
-## 📊 Funcionalidades
+### Starting the Application
+```bash
+# Run with Maven
+./mvnw spring-boot:run
 
-### 🏆 Rankings
-- Top streamers por número de seguidores en vivo
-- Top streams por número de viewers en vivo
+# Or run the JAR file
+java -jar target/twitch-etl-0.0.1-SNAPSHOT.jar
+```
 
-### 🔍 Búsqueda
-- Buscar streamers por nombre de usuario
-- Buscar juegos/categorías por nombre
+### Access the Application
+- **Web Interface**: http://localhost:8080
+- **API Documentation**: http://localhost:8080/swagger-ui.html (if configured)
 
-### ℹ️ Información Detallada
-- Perfil completo de streamers
-- Estadísticas en tiempo real
-- Información de juegos y categorías
+## 📊 Core Functionality
 
-## 📄 Licencia
+### 1. ETL Process
+- Extracts data from Twitch API endpoints
+- Transforms data into application entities
+- Loads data into PostgreSQL database
+- Handles API rate limiting and error recovery
 
-Este proyecto es totalmente libre de licencias!
+### 2. Data Collection
+- **Live Streams**: Current broadcasting streams
+- **Streamer Info**: Channel details and statistics
+- **Game Categories**: Popular games on Twitch
+- **Follower Counts**: Historical follower data
 
-## 👥 Autores
+### 3. Rankings & Analytics
+- **Follower Rankings**: Top channels by total followers
+- **Viewer Rankings**: Currently popular live streams
+- **Game Popularity**: Trending games and categories
+- **Search Results**: Relevant streamer matches
 
-- AlexDev - [@alejandrogch7](https://github.com/alejandrogch7)
+## 🔒 Security
 
-## 🙏 Agradecimientos
+### Credential Management
+- Uses environment variables for sensitive data
+- Never stores credentials in source code
+- .gitignore prevents accidental exposure
+- Secure token handling for Twitch API
 
-- Twitch por su API
-- Spring Boot por el framework
+### Best Practices
+- Secure storage of Twitch OAuth tokens
+- Proper error handling for API failures
+- Input validation for search queries
+- Protection against injection attacks
+
+## 📈 Scheduled Jobs
+
+The application includes automated ETL processes:
+- **Hourly Updates**: Refresh stream data
+- **Daily Updates**: Update streamer information
+- **Weekly Updates**: Comprehensive data refresh
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+
+## 👥 Authors
+
+**AlexDev** - [@alejandrogch7](https://github.com/alejandrogch7)
+
+## 🙏 Acknowledgments
+
+- Thanks to Twitch for providing the API
+- Spring Boot community for the excellent framework
+
+## 🆘 Support
+
+For issues and feature requests:
+1. Check existing [issues](https://github.com/yourusername/twitch-etl-analytics/issues)
+2. Create a new issue with detailed description
+3. Include steps to reproduce any bugs
+
+## 🎯 Future Enhancements
+
+- [ ] Add user authentication
+- [ ] Implement data visualization charts
+- [ ] Add email notifications for stream alerts
+- [ ] Create mobile-responsive design
+- [ ] Add multi-language support
+- [ ] Implement caching for better performance
